@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" ng-app="chessApp">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chess </title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body ng-controller="MainController as vm" ng-class="vm.theme">
+<div class="frame">
+  <header class="topbar glass">
+    <div class="logo">CHESS</div>
+    <div class="top-info">
+      <span class="turn-indicator" ng-class="{'white': vm.currentTurn==='w', 'black': vm.currentTurn==='b'}">
+        {{vm.currentTurn==='w' ? 'White to move' : 'Black to move'}}
+      </span>
+    </div>
+    <div class="actions">
+      <button ng-click="vm.toggleTheme()" title="Toggle theme">{{vm.theme==='dark'?'☀️':'🌙'}}</button>
+      <button ng-click="vm.toggleSound()" title="Toggle sound">{{vm.soundOn?'🔊':'🔈'}}</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="board-wrap glass">
+      <div id="board" class="board"></div>
+      <div id="status-banner" class="status-banner"></div>
+      <div class="board-footer">
+        <button id="btn-new" class="btn-primary">New Game</button>
+        <button id="btn-undo" class="btn-secondary">Undo</button>
+        <button id="btn-reset" class="btn-danger">Reset</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel glass">
+        <h3>Game Status</h3>
+        <p id="status-text">Ready</p>
+      </div>
+
+      <div class="panel glass">
+        <h3>Game Options</h3>
+        <div class="option-group">
+          <div class="option-title">Mode</div>
+          <label class="option">
+            <input type="radio" ng-model="vm.mode" value="pva" ng-change="vm.setMode(vm.mode)"> Player vs AI
+          </label>
+          <label class="option">
+            <input type="radio" ng-model="vm.mode" value="pvp" ng-change="vm.setMode(vm.mode)"> Player vs Player
+          </label>
+        </div>
+        <div class="option-group" ng-if="vm.mode==='pva'">
+          <div class="option-title">Play as</div>
+          <label class="option">
+            <input type="radio" ng-model="vm.humanColor" value="w" ng-change="vm.setHumanColor(vm.humanColor)"> White
+          </label>
+          <label class="option">
+            <input type="radio" ng-model="vm.humanColor" value="b" ng-change="vm.setHumanColor(vm.humanColor)"> Black
+          </label>
+        </div>
+        <p class="note">AI difficulty: <strong>Medium</strong> (piece values + capture awareness).</p>
+      </div>
+
+      <div class="panel glass">
+        <h3>Move History</h3>
+        <ol id="move-list" class="move-list"></ol>
+      </div>
+
+      <div class="panel glass">
+        <h3>How to Play</h3>
+        <ul class="help-list">
+          <li>Click a piece to select.</li>
+          <li>Highlighted squares = legal moves.</li>
+          <li>Click a highlighted square to move.</li>
+          <li>King cannot be left in check.</li>
+          <li>Pawn auto-queens on last rank.</li>
+        </ul>
+        <p class="note">Castling & en passant are not implemented (kept simple for project).</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer glass">
+    Powered by Java & AngularJS • Smart Chess AI • Smooth Animations
+  </footer>
+</div>
+
+<script src="chess.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
